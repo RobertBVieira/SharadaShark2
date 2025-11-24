@@ -1,0 +1,150 @@
+:root{
+  --ocean:#0077be;
+  --ocean-dark:#015c92;
+  --accent:#00a8e8;
+  --accent-dark:#0090c7;
+  --good:#28a745;
+  --bad:#dc3545;
+  --glass: rgba(255,255,255,0.1);
+  --card-radius:14px;
+  --max-width:680px;
+  --shadow: 0 10px 30px rgba(0,0,0,0.3);
+  --ui-font: "Roboto", system-ui, sans-serif;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+
+body{
+  margin:0;
+  min-height:100%;
+  font-family:var(--ui-font);
+  background:linear-gradient(180deg,var(--ocean) 0%, #003f66 100%);
+  background-image: url(../images/fundo_mar.jpg);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+/* ===== Container do jogo ===== */
+.game-shell{
+  width:100%;
+  max-width:var(--max-width);
+  background:var(--ocean-dark);
+  border-radius:var(--card-radius);
+  padding:28px;
+  box-shadow:var(--shadow);
+  border:3px solid #014975;
+  position: relative;
+  z-index: 10;
+}
+
+h1{margin:0 0 12px;font-size:2rem;}
+
+/* ===== Barra de status ===== */
+.status-bar{
+  display:flex;justify-content:space-between;align-items:center;padding:15px;border-radius:8px;background:var(--glass);margin-bottom:18px;font-weight:700;
+}
+
+/* ===== Pergunta e respostas ===== */
+#question{
+  font-size:1.4rem;
+  min-height:80px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align: center;
+  margin-bottom:20px;
+  background: rgba(0,0,0,0.2);
+  padding: 10px;
+  border-radius: 8px;
+}
+
+#answers{
+  display:grid;grid-template-columns:1fr;gap:12px;
+}
+
+/* Estilo dos botões gerados pelo JS */
+.btn{
+  appearance:none;
+  border:2px solid transparent;
+  background:var(--accent);
+  color:#fff;
+  padding:16px;
+  border-radius:10px;
+  font-weight:700;
+  font-size:1.1rem;
+  cursor:pointer;
+  transition: 0.2s;
+}
+.btn:hover{ background: var(--accent-dark); transform: translateY(-2px);}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.6;cursor:not-allowed; transform: none;}
+
+/* Cores de feedback */
+.btn.correct{background:var(--good) !important; border-color:#1e7a33;}
+.btn.incorrect{background:var(--bad) !important; border-color:#b21f2d;}
+
+/* ===== Feedback Texto ===== */
+#feedback{min-height:28px;margin-top:15px;font-weight:700;text-align:center; font-size: 1.2rem;}
+
+/* ===== Animação Tubarão ===== */
+#shark-attack{
+  position:fixed;left:0;top:0;width:100%;height:100%;
+  display:none; /* JS muda para flex */
+  align-items:center;justify-content:center;
+  z-index:9999;overflow:hidden;background:#000;
+}
+
+#shark{
+  position:absolute;
+  bottom:-100%; 
+  left: 50%;
+  transform: translateX(-50%);
+  width:60vw;
+  max-width:600px;
+  transition: bottom 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index:2;
+}
+
+/* Classe que o JS adiciona para animar */
+#shark.attacking {
+  bottom: 0;
+}
+
+#game-over-text{
+  position:absolute;color:#ff1c1c;font-family:monospace;font-size:4rem;
+  z-index:4;
+  text-shadow:0 0 20px #ff0000;
+  animation: pulse 0.5s infinite alternate;
+}
+
+@keyframes pulse { from { transform: scale(1); } to { transform: scale(1.1); } }
+
+/* ===== Tela Fim de Jogo ===== */
+#game-over-screen{
+  display:none;
+  position:fixed;inset:0;
+  background:rgba(0, 0, 0, 0.9);
+  z-index:10000;
+  flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align: center;
+}
+#game-over-screen h2{ color: var(--bad); font-size: 3rem; margin-bottom: 10px;}
+#game-over-screen p { font-size: 1.5rem;}
+
+.btn-restart{
+  margin-top: 20px;
+  background: #fff;
+  color: #000;
+  font-size: 1.2rem;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.btn-restart:hover { background: #ddd; }

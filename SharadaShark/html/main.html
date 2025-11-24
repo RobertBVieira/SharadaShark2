@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sharada Shark</title>
+  <link rel="stylesheet" href="../css/stilos.css">
+</head>
+
+<body>
+
+  <main class="game-shell">
+    <h1>Sharada Shark</h1>
+    <h3>Teste seus conhecimentos e não seja devorado!</h3>
+
+    <div class="status-bar">
+      <p id="score">Pontos: 0</p>
+      <p id="shark-status">Distância: 5</p>
+    </div>
+
+    <section>
+      <div id="question">Carregando...</div>
+      <div id="answers"></div>
+      <div id="feedback"></div>
+    </section>
+  </main>
+
+  <div id="shark-attack">
+    <img id="shark" src="../images/shark.png" alt="Tubarão"> 
+    <div id="overlay"></div>
+    <h2 id="game-over-text">NHAC!</h2>
+  </div>
+
+  <div id="game-over-screen">
+    <h2>FIM DE JOGO</h2>
+    <p>Pontuação Final: <strong id="final-score">0</strong></p>
+    <button id="restart-btn" class="btn-restart">Jogar Novamente</button>
+  </div>
+
+  <script src="../js/funcoes.js"></script>
+</body>
+</html>
